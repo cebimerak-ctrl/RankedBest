@@ -1,0 +1,40 @@
+name: make-and-publish-short
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * *"   # her gün 12:00 Istanbul saati (UTC+3)
+permissions:
+  contents: write          # GitHub Release oluşturmak için
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - run: python src/make_short.py
+      - uses: actions/upload-artifact@v4
+        with: { name: short, path: output/ }
+      - name: Host video on a GitHub Release (for Instagram)
+        if: ${{ env.ENABLE_INSTAGRAM == '1' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_INSTAGRAM: "0"
+        run: |
+          TAG="run-${GITHUB_RUN_ID}"
+          gh release create "$TAG" output/short.mp4 --title "$TAG" --notes "Auto-generated short"
+          echo "PUBLIC_VIDEO_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/short.mp4" >> "$GITHUB_ENV"
+      - name: Publish
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TT_ACCESS_TOKEN: ${{ secrets.TT_ACCESS_TOKEN }}
+          ENABLE_YOUTUBE: "1"
+          ENABLE_INSTAGRAM: "0"
+          ENABLE_TIKTOK: "0"
+        run: python src/publish.py
