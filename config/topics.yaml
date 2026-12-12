@@ -1,0 +1,20 @@
+voice: en-US-AndrewNeural
+topics:
+  - title: "Top 5 Sci-Fi Movies of All Time"
+    category: movies
+    items:
+      - { name: "Blade Runner", blurb: "A neon-soaked noir that still defines the genre." }
+      - { name: "Alien", blurb: "Pure dread in a spaceship that feels lived-in." }
+      - { name: "The Matrix", blurb: "A mind-bending hit that changed action cinema." }
+      - { name: "2001: A Space Odyssey", blurb: "Slow, strange, and still unmatched." }
+      - { name: "Arrival", blurb: "A quiet sci-fi film that hits you emotionally." }
+
+  - title: "Top 6 Football Legends of All Time"
+    category: football
+    items:
+      - { name: "Pelé", blurb: "Three World Cups and a legacy nobody can touch." }
+      - { name: "Diego Maradona", blurb: "The 1986 World Cup run is still legendary." }
+      - { name: "Lionel Messi", blurb: "Record-breaking vision and control." }
+      - { name: "Cristiano Ronaldo", blurb: "Relentless goals across a long career." }
+      - { name: "Johan Cruyff", blurb: "The man who shaped modern football." }
+      - { name: "Zinedine Zidane", blurb: "Elegance with a touch of magic." }
