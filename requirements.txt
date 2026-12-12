@@ -1,0 +1,6 @@
+pyyaml
+pillow
+edge-tts
+requests
+google-api-python-client
+google-auth
